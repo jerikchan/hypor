@@ -1,0 +1,22 @@
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import { createRouter, createRootRoute, createRoute, RouterProvider } from '@tanstack/react-router'
+import './style.css'
+
+const base = '/resources/aiprice/v3/'
+const variants = ['pearl', 'holo', 'iris', 'ceramic', 'obsidian', 'ember', 'sky', 'steel', 'snow', 'alloy']
+function Resources() {
+  return <main>
+    <header><strong>Hypor Labs</strong><small>品牌资源</small></header>
+    <section>
+      <div className="row"><h1>AI Price</h1><a href="/resources/aiprice/manifest.json">资源清单 ↗</a></div>
+      <div className="icons">{variants.map(name=><a key={name} href={base+'svg/'+name+'.svg'}><img width="92" height="92" src={base+'svg/'+name+'.svg'} alt=""/>{name}</a>)}</div>
+      <nav>{[['透明标记','svg/mark.svg'],['组合标志','svg/wordmark-on-light.svg'],['Favicon','web/favicon.svg'],['材质预览','previews/materials.png']].map(([label,url])=><a key={url} href={base+url}>{label} ↗</a>)}</nav>
+    </section>
+    <footer><strong>Agent Skills</strong><nav><a href="/skills/hypor-logo-design/SKILL.md">设计图标 ↗</a><a href="/skills/hypor-assets/SKILL.md">引用资源 ↗</a></nav></footer>
+  </main>
+}
+const root = createRootRoute()
+const route = createRoute({ getParentRoute: () => root, path:'/', component: Resources })
+const router = createRouter({ routeTree:root.addChildren([route]) })
+createRoot(document.getElementById('root')!).render(<RouterProvider router={router}/>)
