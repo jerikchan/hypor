@@ -1,1 +1,4 @@
-{"aiprice":{"name":"Hypor AI Price","current":"v3","versions":["v3"]}}
+{
+  "aiprice":{"name":"Hypor AI Price","current":"v3","versions":["v3"]},
+  "bytey":{"name":"Bytey","current":"v1","versions":["v1"]}
+}

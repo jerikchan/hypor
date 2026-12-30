@@ -2,7 +2,7 @@
 
 GitHub 仓库为 [jerikchan/hypor](https://github.com/jerikchan/hypor)，品牌与 Cloudflare 服务名保留 Hypor Labs 和 `hypor-labs`。
 
-[资源入口](https://hypor.ccwu.cc/) · [项目索引](https://hypor.ccwu.cc/resources/index.json) · [AI Price 清单](https://hypor.ccwu.cc/resources/aiprice/manifest.json)
+[资源入口](https://hypor.ccwu.cc/) · [项目索引](https://hypor.ccwu.cc/resources/index.json) · [AI Price 清单](https://hypor.ccwu.cc/resources/aiprice/manifest.json) · [Bytey 清单](https://hypor.ccwu.cc/resources/bytey/manifest.json)
 
 用 React 19、TypeScript、TanStack Router 和 Vite 管理品牌图标与 Agent Skills。Cloudflare Workers Static Assets 直接提供静态文件。外部项目读取资源无需启动 React 或运行后端。
 
@@ -10,6 +10,7 @@ GitHub 仓库为 [jerikchan/hypor](https://github.com/jerikchan/hypor)，品牌�
 
 - `resources/catalog.json` 注册项目、当前版本和需要保留的历史版本。
 - `resources/aiprice/v3/` 保存第三版的 37 个文件及使用说明。svg 放矢量图，png 放位图，web 放网站和 PWA 图标，previews 放九宫格概念稿和十款矢量预览。底板的参考默认色为 pearl。
+- `resources/bytey/v1/` 保存 Bytey A1 的完整十款材质、透明标记、横向组合、网站和安装图标，以及设计与矢量预览。主色为 pearl。
 - `skills/hypor-logo-design/SKILL.md` 保存设计方法、通用提示词和迭代模板。
 - `skills/hypor-assets/SKILL.md` 用于查找、校验和引用资源。可以将任一完整技能目录复制到目标项目的 `.agents/skills/` 并按所用工具的规则加载。只需消费资源的项目无需复制设计技能。
 - [网站品牌与 SEO / GEO](skills/hypor-site-visibility/SKILL.md) 包含决策流程、AI Price 配置、实测结果和只读 Python 审计脚本。使用时复制整个技能目录。支持自选生产域名和本地预览对照。
