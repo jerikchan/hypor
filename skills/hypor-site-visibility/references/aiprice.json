@@ -1,0 +1,33 @@
+{
+  "origin": "https://aiprice.hypor.ccwu.cc",
+  "brand": "Hypor AI Price",
+  "locales": {
+    "zh-CN": "",
+    "en": "/en"
+  },
+  "paths": [
+    "/",
+    "/plans/gpt-plus/",
+    "/plans/claude-pro/",
+    "/region/菲律宾/",
+    "/regions/",
+    "/models/",
+    "/api-cost/",
+    "/about/"
+  ],
+  "notFound": "/plans/not-a-real-plan/",
+  "requiresPwa": true,
+  "sourceHosts": [
+    "aiprice.club",
+    "github.com",
+    "openai.com",
+    "ai.google.dev",
+    "anthropic.com",
+    "x.ai"
+  ],
+  "questions": [
+    "菲律宾的 ChatGPT Plus 网页和 App Store 月费差多少？",
+    "Claude Pro 报价来自哪里、哪天更新？",
+    "Which fees are excluded from the API estimate?"
+  ]
+}

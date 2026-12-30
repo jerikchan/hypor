@@ -4,8 +4,12 @@ import {readFileSync as read} from 'node:fs'
 import {createHash} from 'node:crypto'
 const json=p=>JSON.parse(read('dist/'+p))
 const index=json('resources/index.json')
-test('two self-contained skill entrypoints',()=>{
-  assert.equal(index.skills.length,2)
+test('skill entrypoints and their published resources',()=>{
+  assert.deepEqual(index.skills.map(s=>s.name).sort(),['hypor-assets','hypor-logo-design','hypor-site-visibility'])
+  for(const skill of index.skills)for(const file of skill.resources||[]){
+    assert.ok(file.startsWith('https://hypor.ccwu.cc/skills/'+skill.name+'/'))
+    assert.ok(read('dist'+new URL(file).pathname).length)
+  }
   for(const {name,url} of index.skills) {
     const doc=read('dist'+new URL(url).pathname,'utf8')
     assert.ok(doc.startsWith('---\nname: '+name+'\ndescription: '))

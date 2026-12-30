@@ -31,9 +31,19 @@ for(const [slug,{name,current,versions}] of Object.entries(catalog)){
     if(current===version)json(root+'/manifest.json',manifest)
   }
 }
-for(const name of ['hypor-assets','hypor-logo-design']){
+const skills = {
+  'hypor-assets': [],
+  'hypor-logo-design': [],
+  'hypor-site-visibility': ['references/aiprice.json','scripts/audit.py','references/aiprice-results.md'],
+}
+for(const [name,files] of Object.entries(skills)){
   const path='skills/'+name+'/SKILL.md'
   copy(path)
-  index.skills.push({name,url:site+'/'+path})
+  const resources = files.map(f => {
+    const item='skills/'+name+'/'+f
+    copy(item)
+    return site+'/'+item
+  })
+  index.skills.push({name,url:site+'/'+path,...(resources.length ? {resources} : {})})
 }
 json('resources/index.json',index)

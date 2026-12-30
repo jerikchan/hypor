@@ -12,7 +12,8 @@ GitHub 仓库为 [jerikchan/hypor](https://github.com/jerikchan/hypor)，品牌�
 - `resources/aiprice/v3/` 保存第三版的 37 个文件及使用说明。svg 放矢量图，png 放位图，web 放网站和 PWA 图标，previews 放九宫格概念稿和十款矢量预览。底板的参考默认色为 pearl。
 - `skills/hypor-logo-design/SKILL.md` 保存设计方法、通用提示词和迭代模板。
 - `skills/hypor-assets/SKILL.md` 用于查找、校验和引用资源。可以将任一完整技能目录复制到目标项目的 `.agents/skills/` 并按所用工具的规则加载。只需消费资源的项目无需复制设计技能。
-- `scripts/publish.mjs` 生成索引和带 SHA-256 的清单，仅复制登记的静态素材与两份技能文档。资源和文档为公开内容，勿放入内部凭证。
+- [网站品牌与 SEO / GEO](skills/hypor-site-visibility/SKILL.md) 包含决策流程、AI Price 配置、实测结果和只读 Python 审计脚本。使用时复制整个技能目录。支持自选生产域名和本地预览对照。
+- `scripts/publish.mjs` 生成索引和带 SHA-256 的清单，仅复制登记的静态素材与白名单内的技能文件。资源和文档为公开内容，勿放入内部凭证。
 - `_headers` 配置跨域读取、缓存和内容类型保护。
 
 ## 在另一个项目使用

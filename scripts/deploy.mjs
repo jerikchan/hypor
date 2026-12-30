@@ -1,7 +1,7 @@
 import {readFileSync,readdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {extname} from 'node:path'
-const types={'.js':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.md':'text/markdown; charset=utf-8','.ico':'image/x-icon','.svg':'image/svg+xml','.png':'image/png'}
+const types={'.py':'text/plain; charset=utf-8','.js':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.md':'text/markdown; charset=utf-8','.ico':'image/x-icon','.svg':'image/svg+xml','.png':'image/png'}
 const manifest={},blobs={}
 for(const f of readdirSync('dist',{recursive:true,withFileTypes:true})){
   if(!f.isFile())continue

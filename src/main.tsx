@@ -13,7 +13,7 @@ function Resources() {
       <div className="icons">{variants.map(name=><a key={name} href={base+'svg/'+name+'.svg'}><img width="92" height="92" src={base+'svg/'+name+'.svg'} alt=""/>{name}</a>)}</div>
       <nav>{[['透明标记','svg/mark.svg'],['组合标志','svg/wordmark-on-light.svg'],['Favicon','web/favicon.svg'],['材质预览','previews/materials.png']].map(([label,url])=><a key={url} href={base+url}>{label} ↗</a>)}</nav>
     </section>
-    <footer><strong>Agent Skills</strong><nav><a href="/skills/hypor-logo-design/SKILL.md">设计图标 ↗</a><a href="/skills/hypor-assets/SKILL.md">引用资源 ↗</a></nav></footer>
+    <footer><strong>Agent Skills</strong><nav><a href="/skills/hypor-logo-design/SKILL.md">设计图标 ↗</a><a href="/skills/hypor-assets/SKILL.md">引用资源 ↗</a><a href="/skills/hypor-site-visibility/SKILL.md">品牌与 SEO / GEO ↗</a><a href="/skills/hypor-site-visibility/references/aiprice-results.md">AI Price 实测 ↗</a></nav></footer>
   </main>
 }
 const root = createRootRoute()
