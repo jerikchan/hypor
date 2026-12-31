@@ -3,10 +3,10 @@ import { createRoot } from 'react-dom/client'
 import { createRouter, createRootRoute, createRoute, RouterProvider } from '@tanstack/react-router'
 import './style.css'
 
-const variants = ['pearl', 'holo', 'iris', 'ceramic', 'obsidian', 'ember', 'sky', 'steel', 'snow', 'alloy']
+const variants = ['snow', 'obsidian', 'pearl', 'holo', 'iris', 'ceramic', 'ember', 'sky', 'steel', 'alloy']
 const projects = [
-  { slug: 'aiprice', name: 'AI Price', version: 'v3' },
-  { slug: 'bytey', name: 'Bytey', version: 'v1' },
+  { slug: 'aiprice', name: 'AI Price', version: 'v4' },
+  { slug: 'bytey', name: 'Bytey', version: 'v2' },
 ]
 function ResourceSection({slug,name,version}: typeof projects[number]) {
   const base = `/resources/${slug}/${version}/`

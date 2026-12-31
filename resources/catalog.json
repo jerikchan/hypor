@@ -1,4 +1,30 @@
 {
-  "aiprice":{"name":"Hypor AI Price","current":"v3","versions":["v3"]},
-  "bytey":{"name":"Bytey","current":"v1","versions":["v1"]}
+  "aiprice": {
+    "name": "Hypor AI Price",
+    "current": "v4",
+    "versions": [
+      "v3",
+      "v4"
+    ],
+    "branding": {
+      "v4": {
+        "primary": "snow",
+        "dark": "obsidian"
+      }
+    }
+  },
+  "bytey": {
+    "name": "Bytey",
+    "current": "v2",
+    "versions": [
+      "v1",
+      "v2"
+    ],
+    "branding": {
+      "v2": {
+        "primary": "snow",
+        "dark": "obsidian"
+      }
+    }
+  }
 }

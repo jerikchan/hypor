@@ -65,3 +65,10 @@ test('Bytey v1 uses identical mark geometry in all materials',()=>{
     assert.doesNotMatch(doc,/<text[\s>]/,'wordmark text must be outlined')
   }
 })
+
+for (const [slug,prev,version] of [['bytey','v1','v2'],['aiprice','v3','v4']]) test(slug+' Snow release',()=>{
+  const base='resources/'+slug+'/'+version+'/', old='resources/'+slug+'/'+prev+'/';
+  const m=json(base+'manifest.json'); assert.equal(m.primary,'snow'); assert.equal(m.dark,'obsidian');
+  for(const {path,sha256} of json(old+'manifest.json').files) if(!['web/icon-192.png','web/icon-512.png','web/apple-touch-icon.png','previews/sizes.png'].includes(path)) assert.equal(m.files.find(x=>x.path===path).sha256,sha256,path);
+  for(const [name,size] of [['apple-touch-icon.png',180],['icon-192.png',192],['icon-512.png',512]]) { const png=read('dist/'+base+'web/'+name); assert.equal(png.readUInt32BE(16),size); assert.equal(png.readUInt32BE(20),size); assert.equal(png[25],2); assert.notDeepEqual(png,read('dist/'+old+'web/'+name)); }
+});

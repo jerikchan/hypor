@@ -9,10 +9,10 @@ const copy=(path)=>{
   mkdirSync('dist/'+path.slice(0,path.lastIndexOf('/')),{recursive:true})
   copyFileSync(path,'dist/'+path)
 }
-for(const [slug,{name,current,versions}] of Object.entries(catalog)){
+for(const [slug,{name,current,versions,branding}] of Object.entries(catalog)){
   if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)||!versions.includes(current))throw Error(slug)
   const root='resources/'+slug
-  index.projects.push({slug,name,current,versions,manifest:site+'/'+root+'/manifest.json'})
+  index.projects.push({slug,name,current,versions,...(branding?.[current]||{}),manifest:site+'/'+root+'/manifest.json'})
   for(const version of versions){
     if(!/^v[1-9][0-9]*$/.test(version))throw Error(version)
     const dir=root+'/'+version
@@ -26,7 +26,7 @@ for(const [slug,{name,current,versions}] of Object.entries(catalog)){
         files.push({path,url:site+'/'+source,size:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')})
       }
     }
-    const manifest={schema:1,slug,name,version,files}
+    const manifest={schema:1,slug,name,version,...(branding?.[version]||{}),files}
     json(dir+'/manifest.json',manifest)
     if(current===version)json(root+'/manifest.json',manifest)
   }
