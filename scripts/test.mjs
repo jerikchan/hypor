@@ -104,3 +104,24 @@ test('Hypor FX v1 shares a single B silhouette and full-bleed Snow installation 
     assert.ok(doc.includes(mark)); assert.doesNotMatch(doc,/<text[\s>]/);
   }
 });
+
+test('Eric Portfolio v1: one B silhouette, Obsidian primary, Snow alternate',()=>{
+  const dir='dist/resources/eric-portfolio/v1/';
+  const mark=read(dir+'svg/mark.svg','utf8').match(/\bd="([^"]+)"/)[1];
+  const m=json('resources/eric-portfolio/v1/manifest.json');
+  assert.equal(m.primary,'obsidian'); assert.equal(m.light,'snow'); assert.equal(m.dark,'obsidian');
+  for(const v of ['alloy','ceramic','steel','holo','sky','pearl','snow','iris','ember','obsidian']){
+    assert.ok(read(dir+'svg/'+v+'.svg','utf8').includes(mark),v);
+    const png=read(dir+'png/'+v+'-512.png');assert.equal(png.readUInt32BE(16),512);assert.equal(png.readUInt32BE(20),512);
+  }
+  for(const [name,size] of [['apple-touch-icon.png',180],['icon-192.png',192],['icon-512.png',512],['maskable-512.png',512]]){
+    const png=read(dir+'web/'+name);assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);assert.equal(png[25],2);
+  }
+  assert.match(read(dir+'web/favicon.svg','utf8'),/prefers-color-scheme:dark/);
+  for(const size of [16,32,48]){
+    const png=read(dir+'web/favicon-'+size+'.png');assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);
+  }
+  for(const variant of ['wordmark-on-light','wordmark-on-dark']){
+    const doc=read(dir+'svg/'+variant+'.svg','utf8');assert.ok(doc.includes(mark));assert.doesNotMatch(doc,/<text[\s>]/);
+  }
+});
