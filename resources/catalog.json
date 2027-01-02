@@ -26,5 +26,18 @@
         "dark": "obsidian"
       }
     }
+  },
+  "fx": {
+    "name": "Hypor FX",
+    "current": "v1",
+    "versions": [
+      "v1"
+    ],
+    "branding": {
+      "v1": {
+        "primary": "snow",
+        "dark": "obsidian"
+      }
+    }
   }
 }

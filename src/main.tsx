@@ -7,6 +7,7 @@ const variants = ['snow', 'obsidian', 'pearl', 'holo', 'iris', 'ceramic', 'ember
 const projects = [
   { slug: 'aiprice', name: 'AI Price', version: 'v4' },
   { slug: 'bytey', name: 'Bytey', version: 'v2' },
+  { slug: 'fx', name: 'Hypor FX', version: 'v1' },
 ]
 function ResourceSection({slug,name,version}: typeof projects[number]) {
   const base = `/resources/${slug}/${version}/`

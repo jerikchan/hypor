@@ -72,3 +72,35 @@ for (const [slug,prev,version] of [['bytey','v1','v2'],['aiprice','v3','v4']]) t
   for(const {path,sha256} of json(old+'manifest.json').files) if(!['web/icon-192.png','web/icon-512.png','web/apple-touch-icon.png','previews/sizes.png'].includes(path)) assert.equal(m.files.find(x=>x.path===path).sha256,sha256,path);
   for(const [name,size] of [['apple-touch-icon.png',180],['icon-192.png',192],['icon-512.png',512]]) { const png=read('dist/'+base+'web/'+name); assert.equal(png.readUInt32BE(16),size); assert.equal(png.readUInt32BE(20),size); assert.equal(png[25],2); assert.notDeepEqual(png,read('dist/'+old+'web/'+name)); }
 });
+
+test('Hypor FX v1 shares a single B silhouette and full-bleed Snow installation icons', () => {
+  const dir = 'resources/fx/v1/';
+  const mark = read('dist/'+dir+'svg/mark.svg','utf8').match(/\bd="([^"]+)"/)[1];
+  const manifest = json(dir+'manifest.json');
+  assert.equal(manifest.primary,'snow');
+  assert.equal(manifest.dark,'obsidian');
+  assert.equal(mark.split(' Z').length-1,3,'one coin outline and two cutouts');
+  for(const v of ['alloy','ceramic','steel','holo','sky','pearl','snow','iris','ember','obsidian']){
+    const doc=read('dist/'+dir+'svg/'+v+'.svg','utf8');
+    assert.equal(doc.split(mark).length-1,2,v+' must share the original silhouette');
+    const png=read('dist/'+dir+'png/'+v+'-512.png');
+    assert.equal(png.readUInt32BE(16),512);
+    assert.equal(png.readUInt32BE(20),512);
+  }
+  for(const [name,size] of [['apple-touch-icon.png',180],['icon-192.png',192],['icon-512.png',512],['maskable-512.png',512]]){
+    const png=read('dist/'+dir+'web/'+name);
+    assert.equal(png.readUInt32BE(16),size);
+    assert.equal(png.readUInt32BE(20),size);
+    assert.equal(png[25],2,'installation PNG must be opaque RGB');
+  }
+  assert.match(read('dist/'+dir+'web/favicon.svg','utf8'),/prefers-color-scheme:dark/);
+  for(const s of [16,32,48]){
+    const png=read('dist/'+dir+'web/favicon-'+s+'.png');
+    assert.equal(png.readUInt32BE(16),s);
+    assert.equal(png.readUInt32BE(20),s);
+  }
+  for(const wordmark of ['wordmark-on-light','wordmark-on-dark']){
+    const doc=read('dist/'+dir+'svg/'+wordmark+'.svg','utf8');
+    assert.ok(doc.includes(mark)); assert.doesNotMatch(doc,/<text[\s>]/);
+  }
+});
